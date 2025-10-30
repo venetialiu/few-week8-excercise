@@ -39,4 +39,33 @@ function createDogCard(breed, name, age) {
 
   // Add card to container
   container.appendChild(card);
+
+  if (age < 2) {
+    document.getElementById('group1').appendChild(card.cloneNode(true));
+  } else {
+    document.getElementById('group2').appendChild(card.cloneNode(true));
+  }
+}
+
+// count number of dog cards on the page
+function countCards() {
+  const cards = document.getElementsByClassName('dog-card');
+  document.getElementById('output1').textContent =
+    `There are ${cards.length} dog cards currently on this page.`;
+}
+
+// count number of elements inside the first ID (group1)
+function countGroup1() {
+  const group1 = document.getElementById('group1');
+  const count = group1.getElementsByTagName('*').length;
+  document.getElementById('output2').textContent =
+    `The Puppy Pen (#group1) contains ${count} elements.`;
+}
+
+// count number of elements inside tthe second ID (group2)
+function countGroup2() {
+  const group2 = document.getElementById('group2');
+  const count = group2.getElementsByTagName('*').length;
+  document.getElementById('output3').textContent =
+    `The Adult Dog Zone (#group2) contains ${count} elements.`;
 }
